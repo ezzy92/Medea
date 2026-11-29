@@ -1,145 +1,172 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Commonplace — Media Journal</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medea — Your personal Marginalia</title>
 <style>
 :root{
-  --bg:#11100f; --panel:#191817; --panel2:#211f1d; --text:#eee8dc;
-  --muted:#a9a092; --accent:#9f6b57; --line:#342f2b; --cream:#d8c8ad;
+  --paper:#f6f2ea; --paper2:#eee8dc; --ink:#262329; --muted:#766f72;
+  --lav:#c9bfd8; --sage:#c8d8ca; --plum:#67556d; --line:#d9d0c4;
+  --card:#fbf9f4; --shadow:0 12px 35px rgba(45,37,40,.08);
 }
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
-font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,textarea,select{font:inherit} button{cursor:pointer}
-.app{min-height:100vh;display:flex}.sidebar{width:250px;background:#0d0c0b;border-right:1px solid var(--line);padding:28px 18px;position:fixed;height:100vh}
-.brand{font-family:Georgia,serif;font-size:25px;color:var(--cream);margin:0 10px 5px}.subtitle{color:var(--muted);font-size:12px;margin:0 10px 28px}
-.nav button{width:100%;background:none;border:0;color:#bdb5a9;text-align:left;padding:12px 14px;border-radius:9px;margin:2px 0}
-.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}
-.main{margin-left:250px;width:calc(100% - 250px);padding:40px;max-width:1400px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:32px}
-h1,h2,h3{font-family:Georgia,serif;font-weight:500}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-size:11px}
-h1{font-size:42px;margin:5px 0}.intro{color:var(--muted);max-width:650px;line-height:1.6}
-.primary{background:var(--cream);color:#171411;border:0;border-radius:8px;padding:12px 18px;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
-.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.stat{padding:18px}.stat strong{display:block;font-size:27px;font-family:Georgia,serif}.stat span{color:var(--muted);font-size:12px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{padding:20px;min-height:160px}.type{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent)}
-.card h3{font-size:22px;margin:9px 0 4px}.creator{color:var(--muted);font-size:14px}.rating{margin-top:15px;color:var(--cream)}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.tag{border:1px solid var(--line);padding:4px 8px;border-radius:999px;color:var(--muted);font-size:11px}
-.empty{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center}
-.search{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px 13px;color:var(--text);width:260px}
-.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
-.modal.open{display:flex}.modal-box{background:#181614;border:1px solid var(--line);border-radius:14px;width:min(680px,100%);max-height:90vh;overflow:auto;padding:25px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
-label{font-size:12px;color:var(--muted)}input,textarea,select{background:#0f0e0d;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:11px;outline:none}
-textarea{min-height:180px;resize:vertical}.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.secondary{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:11px 16px}
-.detail{line-height:1.75;color:#d4cdc2;white-space:pre-wrap}.detail h2{font-size:32px;margin-bottom:0}.close{float:right;background:none;border:0;color:var(--muted);font-size:22px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.filter{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:999px}.filter.active{color:var(--text);border-color:var(--accent)}
-@media(max-width:850px){.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px}.app{display:block}.main{margin:0;width:100%;padding:24px 18px}.nav{display:flex;overflow:auto}.nav button{width:auto;white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.search{width:100%}}
-@media(max-width:520px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}h1{font-size:34px}}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+a{text-decoration:none;color:inherit}
+.app{min-height:100vh}.shell{display:flex;min-height:100vh}
+.sidebar{width:240px;border-right:1px solid var(--line);padding:30px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:rgba(246,242,234,.94)}
+.brand{padding:0 12px 28px}.brand h1{font-size:32px;margin:0;letter-spacing:.08em}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:12px;color:#514b4e}.nav button.active,.nav button:hover{background:var(--paper2);color:var(--ink)}
+.profile-mini{margin-top:auto;border-top:1px solid var(--line);padding:18px 8px 4px;display:flex;align-items:center;gap:10px;border-radius:14px;cursor:pointer}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--lav);display:grid;place-items:center;font-family:Georgia,serif}
+.profile-mini span{font-size:13px}.profile-mini small{display:block;color:var(--muted);margin-top:2px}
+main{flex:1;min-width:0}.content{max-width:1250px;margin:0 auto;padding:44px 48px 80px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--muted)}
+.page-title{font-size:42px;margin:6px 0}.sub{color:var(--muted);font-size:14px}
+.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:999px}.btn.primary{background:var(--plum);color:#fff;border-color:var(--plum)}
+.section{margin:0 0 46px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section h2{font-size:27px;margin:0}.section-note{font-size:12px;color:var(--muted)}
+.cover-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.cover-card{min-width:0;cursor:pointer}.cover{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(135deg,var(--lav),var(--sage));overflow:hidden;box-shadow:var(--shadow);position:relative}.cover img{width:100%;height:100%;object-fit:cover}.cover-placeholder{height:100%;padding:15px;display:flex;align-items:end;font-family:Georgia,serif;font-size:18px}.rating{font-size:12px;margin-top:8px}.meta{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list{display:grid;gap:9px}.rank-row{display:grid;grid-template-columns:44px 1fr 70px;align-items:center;gap:14px;padding:13px 14px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer}.rank{font-family:Georgia,serif;font-size:18px;color:var(--muted)}.rank-title{font-family:Georgia,serif}.rank-creator{font-size:11px;color:var(--muted);margin-top:3px}.rank-rating{text-align:right}
+.profile-banner{height:250px;border-radius:18px;background:linear-gradient(120deg,var(--lav),var(--sage));background-size:cover;background-position:center;position:relative;margin-bottom:70px}.profile-card{position:absolute;left:34px;bottom:-52px;display:flex;align-items:end;gap:20px}.profile-card .avatar{width:104px;height:104px;border:5px solid var(--paper);font-size:30px}.profile-name{padding-bottom:8px}.profile-name h1{margin:0;font-size:36px}.profile-name p{margin:4px 0;color:var(--muted);font-size:13px}
+.top4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.top4 .cover-card{max-width:240px}
+.empty{padding:32px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;background:rgba(255,255,255,.25)}
+.detail{display:grid;grid-template-columns:280px 1fr;gap:44px;max-width:1000px}.detail-cover{aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--lav),var(--sage));box-shadow:var(--shadow)}.detail-cover img{width:100%;height:100%;object-fit:cover}.detail h1{font-size:48px;margin:8px 0}.detail .creator{color:var(--muted);font-size:16px}.big-rating{font-family:Georgia,serif;font-size:28px;margin:25px 0}.marginalia{border-top:1px solid var(--line);padding-top:24px;line-height:1.8;white-space:pre-wrap}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.tag{background:var(--paper2);padding:6px 9px;border-radius:999px;font-size:11px}
+.modal{position:fixed;inset:0;background:rgba(35,30,34,.4);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.open{display:flex}.modal-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:18px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.2)}.modal-box h2{margin-top:0}.form{display:grid;gap:14px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px}.field textarea{min-height:130px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.mobile-nav{display:none}
+@media(max-width:900px){.sidebar{display:none}.content{padding:28px 20px 90px}.cover-grid{grid-template-columns:repeat(3,1fr)}.detail{grid-template-columns:150px 1fr;gap:24px}.detail h1{font-size:36px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:64px;background:rgba(246,242,234,.96);border-top:1px solid var(--line);z-index:4;justify-content:space-around}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:11px}.top4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.content{padding:22px 15px 85px}.topbar{align-items:start}.page-title{font-size:34px}.cover-grid{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}.detail-cover{max-width:220px}.profile-banner{height:200px}.profile-card{left:18px}.profile-card .avatar{width:82px;height:82px}.profile-name h1{font-size:27px}.two{grid-template-columns:1fr}.actions .btn{padding:9px 10px}}
 </style>
 </head>
 <body>
 <div class="app">
+<div class="shell">
 <aside class="sidebar">
-  <div class="brand">Commonplace</div><p class="subtitle">A private media journal</p>
-  <nav class="nav">
-    <button class="active" data-page="home">Overview</button>
-    <button data-page="library">Library</button>
-    <button data-page="timeline">Timeline</button>
-  </nav>
+  <div class="brand"><h1>MEDEA</h1><p>Your personal Marginalia</p></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="profile-mini" onclick="showProfile()">
+    <div class="avatar" id="miniAvatar">M</div><div><span id="miniName">Your Profile</span><small>Personal archive</small></div>
+  </div>
 </aside>
-
-<main class="main">
-  <section id="home">
-    <div class="top"><div><div class="eyebrow">Your archive</div><h1>What have you been thinking about?</h1>
-    <p class="intro">Keep a record of the books, albums, films, games and other works that have occupied your mind.</p></div>
-    <button class="primary" onclick="openModal()">+ New entry</button></div>
-    <div class="stats"><div class="stat"><strong id="count">0</strong><span>Works logged</span></div><div class="stat"><strong id="books">0</strong><span>Books</span></div><div class="stat"><strong id="albums">0</strong><span>Albums</span></div><div class="stat"><strong id="films">0</strong><span>Films</span></div></div>
-    <div class="section-title"><h2>Recent thoughts</h2></div><div id="recent" class="grid"></div>
-  </section>
-
-  <section id="library" hidden>
-    <div class="top"><div><div class="eyebrow">Library</div><h1>Everything you've logged</h1></div><button class="primary" onclick="openModal()">+ New entry</button></div>
-    <input class="search" id="search" placeholder="Search title, creator or notes…">
-    <div class="filters" id="filters"></div>
-    <div id="libraryGrid" class="grid"></div>
-  </section>
-
-  <section id="timeline" hidden>
-    <div class="eyebrow">Timeline</div><h1>Your intellectual trail</h1>
-    <div id="timelineList"></div>
-  </section>
-</main>
+<main><div class="content" id="app"></div></main>
+</div>
+<nav class="mobile-nav" id="mobileNav"></nav>
 </div>
 
-<div class="modal" id="modal">
-<div class="modal-box">
-<button class="close" onclick="closeModal()">×</button><div class="eyebrow">New entry</div><h2>Record a work</h2>
-<form id="form"><div class="form-grid">
-<div class="field"><label>Title *</label><input id="title" required></div>
-<div class="field"><label>Creator / author / artist</label><input id="creator"></div>
-<div class="field"><label>Type</label><select id="type"><option>Book</option><option>Album</option><option>Film</option><option>TV</option><option>Game</option><option>Other</option></select></div>
-<div class="field"><label>Rating (0–10)</label><input id="rating" type="number" min="0" max="10" step="0.5" value="8"></div>
-<div class="field"><label>Date experienced</label><input id="date" type="date"></div>
-<div class="field"><label>Tags</label><input id="tags" placeholder="e.g. philosophy, favourite"></div>
-<div class="field full"><label>Your thoughts</label><textarea id="notes" placeholder="What did you think? What stayed with you?"></textarea></div>
-</div><div class="actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary">Save entry</button></div></form>
-</div></div>
-
-<div class="modal" id="detailModal"><div class="modal-box"><button class="close" onclick="closeDetail()">×</button><div id="detail"></div></div></div>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
 
 <script>
-const KEY="commonplace_media_v1";
-let entries=JSON.parse(localStorage.getItem(KEY)||"[]");
-let currentFilter="All";
-
-function save(){localStorage.setItem(KEY,JSON.stringify(entries));render();}
-function esc(s=""){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
-function card(e){
- return `<article class="card" onclick="showDetail('${e.id}')"><div class="type">${esc(e.type)}</div><h3>${esc(e.title)}</h3><div class="creator">${esc(e.creator||"Unknown creator")}</div><div class="rating">★ ${e.rating}/10</div><div class="tags">${(e.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></article>`;
+const TYPES=[
+ ['visual-novels','Visual Novels'],['video-games','Video Games'],['albums','Albums'],
+ ['novels','Novels'],['poems','Poems'],['manga','Manga'],['manhwa','Manhwa'],
+ ['light-novels','Light Novels'],['web-novels','Web Novels']
+];
+let data=JSON.parse(localStorage.getItem('medeaV3')||'null')||{
+ profile:{name:'Your Name',bio:'',banner:'',avatar:'',top4:[]}, items:[], lists:[]
+};
+const save=()=>localStorage.setItem('medeaV3',JSON.stringify(data));
+const typeName=id=>TYPES.find(x=>x[0]===id)?.[1]||id;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+function coverHTML(x,detail=false){
+ return x.image?`<img src="${esc(x.image)}" alt="">`:`<div class="cover-placeholder">${esc(x.title||'Untitled')}</div>`;
 }
-function render(){
- document.getElementById("count").textContent=entries.length;
- ["Book","Album","Film"].forEach((t,i)=>document.getElementById(["books","albums","films"][i]).textContent=entries.filter(e=>e.type===t).length);
- let recent=[...entries].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,6);
- document.getElementById("recent").innerHTML=recent.length?recent.map(card).join(""):`<div class="empty">Nothing logged yet. Begin your archive.</div>`;
- renderLibrary();renderTimeline();renderFilters();
+function card(x){return `<article class="cover-card" onclick="showItem('${x.id}')"><div class="cover">${coverHTML(x)}</div><div class="rating">${x.rating!=null?x.rating+'/10':'—'}</div><div class="meta">${esc(x.title)}</div></article>`}
+function navHTML(){
+ document.getElementById('nav').innerHTML=[
+  ['home','⌂ Home'],...TYPES.map(x=>[x[0],x[1]]),['lists','◇ Lists']
+ ].map(([id,label])=>`<button onclick="route('${id}')">${label}</button>`).join('');
+ document.getElementById('mobileNav').innerHTML=`<button onclick="route('home')">⌂<br>Home</button><button onclick="route('library')">▦<br>Library</button><button onclick="openAdd()">＋<br>Add</button><button onclick="route('lists')">◇<br>Lists</button><button onclick="showProfile()">◉<br>Profile</button>`;
 }
-function renderFilters(){
- const types=["All",...new Set(entries.map(e=>e.type))];
- document.getElementById("filters").innerHTML=types.map(t=>`<button class="filter ${t===currentFilter?"active":""}" onclick="setFilter('${t}')">${t}</button>`).join("");
+function route(id){
+ if(id==='library'){renderLibrary();return}
+ if(id==='lists'){renderLists();return}
+ if(id==='home'){renderHome();return}
+ const t=TYPES.find(x=>x[0]===id); if(t) renderMedium(id); else renderHome();
 }
-function setFilter(t){currentFilter=t;renderLibrary();renderFilters();}
+function renderHome(){
+ const recent=[...data.items].filter(x=>x.rating!=null).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);
+ const horizon=data.items.filter(x=>x.status==='tbc');
+ document.getElementById('app').innerHTML=`
+ <div class="topbar"><div><div class="eyebrow">Medea</div><h1 class="page-title serif">Your personal Marginalia</h1><div class="sub">An archive of things encountered.</div></div><div class="actions"><button class="btn primary" onclick="openAdd()">+ Add media</button></div></div>
+ <section class="section"><div class="section-head"><h2>On the Horizon</h2><span class="section-note">${horizon.length} awaiting discovery</span></div>
+ ${horizon.length?`<div class="cover-grid">${horizon.map(card).join('')}</div>`:`<div class="empty">Nothing is waiting on the horizon.</div>`}</section>
+ <section class="section"><div class="section-head"><h2>Recently Reviewed</h2></div>
+ ${recent.length?`<div class="cover-grid">${recent.map(card).join('')}</div>`:`<div class="empty">Your Marginalia will appear here.</div>`}</section>`;
+}
 function renderLibrary(){
- let q=(document.getElementById("search")?.value||"").toLowerCase();
- let arr=entries.filter(e=>(currentFilter==="All"||e.type===currentFilter)&&(`${e.title} ${e.creator} ${e.notes} ${(e.tags||[]).join(" ")}`.toLowerCase().includes(q)));
- document.getElementById("libraryGrid").innerHTML=arr.length?arr.map(card).join(""):`<div class="empty">No entries match your search.</div>`;
+ document.getElementById('app').innerHTML=`<div class="topbar"><div><div class="eyebrow">Library</div><h1 class="page-title serif">Your Archive</h1></div><button class="btn primary" onclick="openAdd()">+ Add media</button></div>
+ <div class="cover-grid">${data.items.length?data.items.map(card).join(''):'<div class="empty">Your library is empty.</div>'}</div>`;
 }
-function renderTimeline(){
- let arr=[...entries].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
- document.getElementById("timelineList").innerHTML=arr.length?arr.map(e=>`<div class="card" style="margin:14px 0" onclick="showDetail('${e.id}')"><div class="type">${esc(e.date||"Undated")} · ${esc(e.type)}</div><h3>${esc(e.title)}</h3><div class="creator">${esc(e.creator||"")}</div></div>`).join(""):`<div class="empty">Your timeline is empty.</div>`;
+function renderMedium(id){
+ const items=data.items.filter(x=>x.type===id).sort((a,b)=>(b.rating??-1)-(a.rating??-1));
+ const lists=data.lists.filter(l=>l.type===id);
+ document.getElementById('app').innerHTML=`<div class="topbar"><div><div class="eyebrow">${typeName(id)}</div><h1 class="page-title serif">${typeName(id)}</h1><div class="sub">Your library of ${typeName(id)}</div></div><button class="btn primary" onclick="openAdd('${id}')">+ Add</button></div>
+ <section class="section"><div class="section-head"><h2>Overall Ranking</h2><span class="section-note">${items.length} ${items.length===1?'work':'works'}</span></div>
+ ${items.length?`<div class="list">${items.map((x,i)=>`<div class="rank-row" onclick="showItem('${x.id}')"><div class="rank">${i+1}</div><div><div class="rank-title">${esc(x.title)}</div><div class="rank-creator">${esc(x.creator||'')}</div></div><div class="rank-rating">${x.rating!=null?x.rating+'/10':'—'}</div></div>`).join('')}</div>`:`<div class="empty">Nothing here yet.</div>`}</section>
+ <section class="section"><div class="section-head"><h2>My Lists</h2><button class="btn" onclick="openList('${id}')">+ Create list</button></div>
+ ${lists.length?lists.map(l=>`<div class="rank-row" onclick="showList('${l.id}')"><div class="rank">◇</div><div><div class="rank-title">${esc(l.name)}</div><div class="rank-creator">${l.ids.length} works</div></div><div class="rank-rating">→</div></div>`).join(''):`<div class="empty">Create optional personal lists for this medium — genres, favourites, themes, or anything else.</div>`}</section>`;
 }
-function showDetail(id){
- const e=entries.find(x=>x.id===id);if(!e)return;
- document.getElementById("detail").innerHTML=`<div class="eyebrow">${esc(e.type)} · ${esc(e.date||"Undated")}</div><h2>${esc(e.title)}</h2><p class="creator">${esc(e.creator||"Unknown creator")} · ★ ${e.rating}/10</p><div class="tags">${(e.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><p class="detail">${esc(e.notes||"No thoughts recorded.")}</p><div class="actions"><button class="secondary" onclick="deleteEntry('${e.id}')">Delete</button></div>`;
- document.getElementById("detailModal").classList.add("open");
+function showItem(id){
+ const x=data.items.find(i=>i.id===id); if(!x)return;
+ document.getElementById('app').innerHTML=`<div class="topbar"><button class="btn" onclick="route('${x.type}')">← ${typeName(x.type)}</button><div class="actions"><button class="btn" onclick="openEdit('${id}')">Edit</button><button class="btn" onclick="deleteItem('${id}')">Delete</button></div></div>
+ <div class="detail"><div class="detail-cover">${coverHTML(x,true)}</div><div><div class="eyebrow">${typeName(x.type)}</div><h1 class="serif">${esc(x.title)}</h1><div class="creator">${esc(x.creator||'')}</div><div class="big-rating">${x.rating!=null?x.rating+'/10':'Not rated'}</div>
+ <div class="marginalia">${esc(x.review||'No Marginalia yet.')}</div>${x.tags?.length?`<div class="tags">${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
+ <div class="sub" style="margin-top:22px">${x.date?esc(x.date):''}</div></div></div>`;
 }
-function deleteEntry(id){if(confirm("Delete this entry?")){entries=entries.filter(e=>e.id!==id);save();closeDetail();}}
-function closeDetail(){document.getElementById("detailModal").classList.remove("open");}
-function openModal(){document.getElementById("modal").classList.add("open");document.getElementById("date").value=new Date().toISOString().slice(0,10);}
-function closeModal(){document.getElementById("modal").classList.remove("open");document.getElementById("form").reset();}
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("main section").forEach(s=>s.hidden=true);document.getElementById(b.dataset.page).hidden=false;document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");});
-document.getElementById("search").addEventListener("input",renderLibrary);
-document.getElementById("form").addEventListener("submit",e=>{
- e.preventDefault();
- entries.unshift({id:crypto.randomUUID(),title:title.value.trim(),creator:creator.value.trim(),type:type.value,rating:Number(rating.value||0),date:date.value,tags:tags.value.split(",").map(x=>x.trim()).filter(Boolean),notes:notes.value.trim()});
- save();closeModal();
-});
-render();
+function showProfile(){
+ const p=data.profile, top=data.items.filter(x=>p.top4.includes(x.id));
+ const recent=[...data.items].filter(x=>x.review||x.rating!=null).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);
+ document.getElementById('app').innerHTML=`<div class="topbar"><div><div class="eyebrow">Profile</div></div><button class="btn" onclick="openProfileEdit()">Edit profile</button></div>
+ <div class="profile-banner" style="${p.banner?`background-image:url('${esc(p.banner)}')`:''}"><div class="profile-card"><div class="avatar">${p.avatar?`<img src="${esc(p.avatar)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((p.name||'Y')[0])}</div><div class="profile-name"><h1 class="serif">${esc(p.name||'Your Name')}</h1><p>${esc(p.bio||'')}</p></div></div></div>
+ <section class="section"><div class="section-head"><h2>Top 4</h2></div>${top.length?`<div class="top4">${top.map(card).join('')}</div>`:`<div class="empty">Choose up to four works to represent your taste.</div>`}</section>
+ <section class="section"><div class="section-head"><h2>Recently Reviewed</h2></div>${recent.length?`<div class="list">${recent.map(x=>`<div class="rank-row" onclick="showItem('${x.id}')"><div class="rank">✦</div><div><div class="rank-title">${esc(x.title)}</div><div class="rank-creator">${esc(x.creator||typeName(x.type))}</div></div><div class="rank-rating">${x.rating!=null?x.rating+'/10':'—'}</div></div>`).join('')}</div>`:`<div class="empty">Your reviews will appear here.</div>`}</section>`;
+}
+function renderLists(){
+ document.getElementById('app').innerHTML=`<div class="topbar"><div><div class="eyebrow">Lists</div><h1 class="page-title serif">My Lists</h1><div class="sub">Personal rankings beyond the overall archive.</div></div></div>
+ ${data.lists.length?`<div class="list">${data.lists.map(l=>`<div class="rank-row" onclick="showList('${l.id}')"><div class="rank">◇</div><div><div class="rank-title">${esc(l.name)}</div><div class="rank-creator">${typeName(l.type)} · ${l.ids.length} works</div></div><div>→</div></div>`).join('')}</div>`:`<div class="empty">You have not created any lists yet.</div>`}`;
+}
+function showList(id){
+ const l=data.lists.find(x=>x.id===id);if(!l)return;
+ const items=l.ids.map(i=>data.items.find(x=>x.id===i)).filter(Boolean);
+ document.getElementById('app').innerHTML=`<div class="topbar"><button class="btn" onclick="route('${l.type}')">← ${typeName(l.type)}</button><div class="actions"><button class="btn" onclick="deleteList('${id}')">Delete list</button></div></div>
+ <div class="eyebrow">${typeName(l.type)}</div><h1 class="page-title serif">${esc(l.name)}</h1><div class="sub" style="margin-bottom:28px">${esc(l.description||'')}</div>
+ ${items.length?`<div class="list">${items.map((x,i)=>`<div class="rank-row" onclick="showItem('${x.id}')"><div class="rank">${i+1}</div><div><div class="rank-title">${esc(x.title)}</div><div class="rank-creator">${esc(x.creator||'')}</div></div><div>${x.rating!=null?x.rating+'/10':'—'}</div></div>`).join('')}</div>`:`<div class="empty">This list is empty.</div>`}`;
+}
+function openAdd(type='novels'){openItemModal(null,type)}
+function openEdit(id){const x=data.items.find(i=>i.id===id);openItemModal(x,x.type)}
+function openItemModal(x,type){
+ const edit=!!x;
+ document.getElementById('modalBox').innerHTML=`<h2 class="serif">${edit?'Edit':'Add'} media</h2><div class="form">
+ <div class="two"><div class="field"><label>Title</label><input id="fTitle" value="${esc(x?.title||'')}"></div><div class="field"><label>Creator</label><input id="fCreator" value="${esc(x?.creator||'')}"></div></div>
+ <div class="two"><div class="field"><label>Medium</label><select id="fType">${TYPES.map(t=>`<option value="${t[0]}" ${t[0]==type?'selected':''}>${t[1]}</option>`).join('')}</select></div><div class="field"><label>Rating / 10</label><input id="fRating" type="number" min="0" max="10" step=".5" value="${x?.rating??''}"></div></div>
+ <div class="field"><label>Cover image URL (optional)</label><input id="fImage" value="${esc(x?.image||'')}"></div>
+ <div class="field"><label>Personal Marginalia</label><textarea id="fReview">${esc(x?.review||'')}</textarea></div>
+ <div class="two"><div class="field"><label>Date reviewed / encountered</label><input id="fDate" type="date" value="${x?.date||new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Tags, separated by commas</label><input id="fTags" value="${esc((x?.tags||[]).join(', '))}"></div></div>
+ <div class="two"><div class="field"><label>Status</label><select id="fStatus"><option value="rated" ${x?.status!=='tbc'?'selected':''}>Rated / experienced</option><option value="tbc" ${x?.status==='tbc'?'selected':''}>On the Horizon</option></select></div><div></div></div>
+ <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveItem('${x?.id||''}')">${edit?'Save changes':'Add to Medea'}</button></div></div>`;
+ document.getElementById('modal').classList.add('open');
+}
+function saveItem(id){
+ const item={id:id||crypto.randomUUID(),title:document.getElementById('fTitle').value.trim(),creator:document.getElementById('fCreator').value.trim(),type:document.getElementById('fType').value,rating:document.getElementById('fRating').value===''?null:Number(document.getElementById('fRating').value),image:document.getElementById('fImage').value.trim(),review:document.getElementById('fReview').value,date:document.getElementById('fDate').value,tags:document.getElementById('fTags').value.split(',').map(s=>s.trim()).filter(Boolean),status:document.getElementById('fStatus').value};
+ if(!item.title){alert('Please give the work a title.');return}
+ const idx=data.items.findIndex(x=>x.id===item.id);if(idx>=0)data.items[idx]=item;else data.items.push(item);save();closeModal();showItem(item.id);
+}
+function deleteItem(id){if(confirm('Remove this work from Medea?')){data.items=data.items.filter(x=>x.id!==id);data.lists.forEach(l=>l.ids=l.ids.filter(i=>i!==id));data.profile.top4=data.profile.top4.filter(i=>i!==id);save();route('home')}}
+function openList(type){
+ document.getElementById('modalBox').innerHTML=`<h2 class="serif">Create a list</h2><div class="form"><div class="field"><label>List name</label><input id="lName" placeholder="e.g. Romance, 10/10s, Favourite albums"></div><div class="field"><label>Description (optional)</label><textarea id="lDesc" style="min-height:80px"></textarea></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveList('${type}')">Create list</button></div></div>`;document.getElementById('modal').classList.add('open');
+}
+function saveList(type){const name=document.getElementById('lName').value.trim();if(!name)return;data.lists.push({id:crypto.randomUUID(),name,description:document.getElementById('lDesc').value,type,ids:[]});save();closeModal();route(type)}
+function deleteList(id){if(confirm('Delete this list?')){data.lists=data.lists.filter(x=>x.id!==id);save();route('lists')}}
+function openProfileEdit(){
+ const p=data.profile;
+ document.getElementById('modalBox').innerHTML=`<h2 class="serif">Edit profile</h2><div class="form"><div class="field"><label>Name</label><input id="pName" value="${esc(p.name)}"></div><div class="field"><label>Bio</label><textarea id="pBio" style="min-height:90px">${esc(p.bio)}</textarea></div><div class="field"><label>Banner image URL</label><input id="pBanner" value="${esc(p.banner)}"></div><div class="field"><label>Profile picture URL</label><input id="pAvatar" value="${esc(p.avatar)}"></div><div class="field"><label>Top 4 — choose up to four IDs from your library</label><input id="pTop4" value="${esc(p.top4.join(', '))}" placeholder="Paste work IDs, separated by commas"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveProfile()">Save profile</button></div></div>`;
+ document.getElementById('modal').classList.add('open');
+}
+function saveProfile(){data.profile={name:document.getElementById('pName').value.trim()||'Your Name',bio:document.getElementById('pBio').value,banner:document.getElementById('pBanner').value.trim(),avatar:document.getElementById('pAvatar').value.trim(),top4:document.getElementById('pTop4').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4)};save();closeModal();updateMini();showProfile()}
+function updateMini(){document.getElementById('miniName').textContent=data.profile.name||'Your Profile';document.getElementById('miniAvatar').innerHTML=data.profile.avatar?`<img src="${esc(data.profile.avatar)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((data.profile.name||'M')[0])}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+navHTML();updateMini();renderHome();
 </script>
 </body>
 </html>
