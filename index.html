@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medea — Your personal Marginalia</title>
+<style>
+:root{--bg:#f7f4fb;--card:#fcfbfe;--ink:#302b36;--muted:#756e7b;--lav:#d5c9e8;--mint:#c9e3d7;--lav2:#bba8d5;--mint2:#acd1bf;--line:#ded7e6;--accent:#705b83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.shell{display:flex;min-height:100vh}.side{width:235px;position:sticky;top:0;height:100vh;padding:30px 18px;border-right:1px solid var(--line);background:#f8f5fc;display:flex;flex-direction:column}.brand{padding:0 12px 25px}.brand h1{margin:0;letter-spacing:.12em;font-size:30px}.brand p{margin:5px 0;color:var(--muted);font-size:11px}.nav{display:grid;gap:4px}.nav button{border:0;background:none;text-align:left;padding:11px 13px;border-radius:11px;color:#5d5662}.nav button:hover{background:#f0ecf7}.mini{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px;display:flex;gap:10px;align-items:center;cursor:pointer}.avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--lav),var(--mint));display:grid;place-items:center;font-family:Georgia,serif}.avatar img{width:100%;height:100%;object-fit:cover}.mini small{display:block;color:var(--muted);font-size:10px}
+main{flex:1;min-width:0}.content{max-width:1250px;margin:auto;padding:43px 48px 90px}.top{display:flex;justify-content:space-between;gap:15px;margin-bottom:35px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--muted)}.title{font-size:42px;margin:5px 0}.sub{font-size:13px;color:var(--muted)}.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px}.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.section{margin-bottom:45px}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.head h2{font-size:27px;margin:0}.note{font-size:11px;color:var(--muted)}.covers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.card{min-width:0;cursor:pointer}.cover{aspect-ratio:2/3;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,var(--lav),var(--mint))}.cover img{width:100%;height:100%;object-fit:cover}.placeholder{height:100%;padding:14px;display:flex;align-items:end;font:18px Georgia,serif}.rating{font-size:12px;margin-top:8px}.meta{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.rows{display:grid;gap:8px}.row{display:grid;grid-template-columns:48px 1fr 75px;gap:12px;align-items:center;padding:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}.rank{font:18px Georgia,serif;color:var(--muted)}.rowtitle{font:16px Georgia,serif}.rowmeta{font-size:11px;color:var(--muted);margin-top:3px}.rowrating{text-align:right}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.detail{display:grid;grid-template-columns:270px 1fr;gap:42px;max-width:1000px}.detailcover{aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--lav),var(--mint))}.detailcover img{width:100%;height:100%;object-fit:cover}.detail h1{font-size:48px;margin:8px 0}.creator{color:var(--muted)}.big{font:28px Georgia,serif;margin:23px 0}.marginalia{border-top:1px solid var(--line);padding-top:22px;line-height:1.85;white-space:pre-wrap}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.tag{background:#f0ecf7;border-radius:999px;padding:6px 9px;font-size:10px}
+.banner{height:245px;border-radius:17px;background:linear-gradient(120deg,var(--lav),var(--mint));background-size:cover;background-position:center;position:relative;margin-bottom:70px}.profile{position:absolute;left:32px;bottom:-52px;display:flex;gap:18px;align-items:end}.profile .avatar{width:102px;height:102px;border:5px solid var(--bg)}.profile h1{font-size:35px;margin:0}.profile p{margin:4px 0 8px;color:var(--muted);font-size:13px}.top4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.modal{position:fixed;inset:0;background:#30273766;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.box{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--bg);border-radius:18px;padding:27px}.form{display:grid;gap:13px}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px}.field textarea{min-height:120px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.results{display:grid;gap:7px;margin-top:8px}.result{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px;cursor:pointer}.result img{width:42px;height:58px;object-fit:cover;border-radius:5px}.resultmeta{font-size:11px;color:var(--muted)}.modalactions{display:flex;justify-content:flex-end;gap:8px}
+.mobile{display:none}
+@media(max-width:900px){.side{display:none}.content{padding:28px 20px 88px}.covers{grid-template-columns:repeat(3,1fr)}.top4{grid-template-columns:repeat(2,1fr)}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;height:64px;background:#f8f5fcf5;border-top:1px solid var(--line);z-index:9;justify-content:space-around}.mobile button{border:0;background:none;color:var(--muted);font-size:10px}.detail{grid-template-columns:150px 1fr;gap:22px}.detail h1{font-size:36px}}
+@media(max-width:560px){.content{padding:23px 15px 88px}.covers{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}.detailcover{max-width:220px}.two{grid-template-columns:1fr}.title{font-size:34px}.banner{height:200px}.profile{left:18px}.profile .avatar{width:82px;height:82px}.profile h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="brand"><h1>MEDEA</h1><p>Your personal Marginalia</p></div>
+<nav class="nav" id="nav"></nav>
+<div class="mini" onclick="page()"><div class="avatar" id="miniAvatar">M</div><div><span id="miniName">Your Page</span><small>Personal archive</small></div></div>
+</aside>
+<main><div class="content" id="app"></div></main>
+</div>
+<nav class="mobile" id="mobile"></nav>
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+
+<script>
+const TYPES=[
+ ['manga','Manga'],['manhwa','Manhwa'],['anime','Anime'],['visual-novels','Visual Novels'],
+ ['video-games','Video Games'],['movies','Movies'],['tv-shows','TV Shows'],['literature','Literature'],
+ ['light-novels','Light Novels'],['web-novels','Web Novels'],['albums','Albums']
+];
+let db=JSON.parse(localStorage.getItem('medea_v3')||'null')||{items:[],lists:[],profile:{name:'Your Name',bio:'',banner:'',avatar:'',top4:[]}};
+const save=()=>localStorage.setItem('medea_v3',JSON.stringify(db));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+const tn=id=>TYPES.find(x=>x[0]===id)?.[1]||id;
+function cover(x){return x.image?`<img src="${esc(x.image)}">`:`<div class="placeholder">${esc(x.title)}</div>`}
+function card(x){return `<div class="card" onclick="item('${x.id}')"><div class="cover">${cover(x)}</div><div class="rating">${x.rating==null?'—':x.rating+'/10'}</div><div class="meta">${esc(x.title)}</div></div>`}
+function nav(){
+ document.getElementById('nav').innerHTML=`<button onclick="home()">⌂ Home</button><button onclick="journal()">▤ Journal</button><button onclick="add()">＋ Add</button>`+TYPES.map(t=>`<button onclick="medium('${t[0]}')">${t[1]}</button>`).join('');
+ document.getElementById('mobile').innerHTML=`<button onclick="home()">⌂<br>Home</button><button onclick="journal()">▤<br>Journal</button><button onclick="add()">＋<br>Add</button><button onclick="page()">◉<br>Page</button>`;
+}
+function home(){
+ let recent=[...db.items].sort((a,b)=>(b.loggedAt||'').localeCompare(a.loggedAt||'')).slice(0,8);
+ let popular=[...db.items].sort((a,b)=>((b.rating||0)*3+(b.popularity||0))-((a.rating||0)*3+(a.popularity||0))).slice(0,6);
+ document.getElementById('app').innerHTML=`<div class="top"><div><div class="eyebrow">Medea</div><h1 class="title serif">Your personal Marginalia</h1></div><button class="btn primary" onclick="add()">+ Add</button></div>
+ <section class="section"><div class="head"><h2>Popular</h2><span class="note">Your activity + available metadata</span></div>${popular.length?`<div class="covers">${popular.map(card).join('')}</div>`:`<div class="empty">Log some media to begin.</div>`}</section>
+ <section class="section"><div class="head"><h2>Recently Logged</h2></div>${recent.length?`<div class="rows">${recent.map(x=>row(x,'✦')).join('')}</div>`:`<div class="empty">Your recent logs will appear here.</div>`}</section>`;
+}
+function row(x,left){return `<div class="row" onclick="item('${x.id}')"><div class="rank">${left}</div><div><div class="rowtitle">${esc(x.title)}</div><div class="rowmeta">${esc(x.creator||tn(x.type))}</div></div><div class="rowrating">${x.rating==null?'—':x.rating+'/10'}</div></div>`}
+function journal(){
+ let items=[...db.items].sort((a,b)=>(b.loggedAt||'').localeCompare(a.loggedAt||''));
+ document.getElementById('app').innerHTML=`<div class="top"><div><div class="eyebrow">Journal</div><h1 class="title serif">Journal</h1><div class="sub">Everything you've logged, in chronological order.</div></div><button class="btn primary" onclick="add()">+ Add</button></div>
+ ${items.length?`<div class="rows">${items.map(x=>row(x,x.date||'')).join('')}</div>`:`<div class="empty">Your Journal is empty.</div>`}`;
+}
+function medium(id){
+ let all=db.items.filter(x=>x.type===id), ranked=[...all].sort((a,b)=>(b.rating??-1)-(a.rating??-1)), recent=[...all].sort((a,b)=>(b.loggedAt||'').localeCompare(a.loggedAt||'')).slice(0,5), lists=db.lists.filter(x=>x.type===id);
+ document.getElementById('app').innerHTML=`<div class="top"><div><div class="eyebrow">${tn(id)}</div><h1 class="title serif">${tn(id)}</h1><div class="sub">Your library of ${tn(id)}</div></div><button class="btn primary" onclick="add('${id}')">+ Add</button></div>
+ <section class="section"><div class="head"><h2>Recently Logged</h2></div>${recent.length?`<div class="rows">${recent.map(x=>row(x,'✦')).join('')}</div>`:`<div class="empty">Nothing logged here yet.</div>`}</section>
+ <section class="section"><div class="head"><h2>Overall Ranking</h2><button class="btn" onclick="newList('${id}')">+ Add list</button></div>${ranked.length?`<div class="rows">${ranked.map((x,i)=>row(x,i+1)).join('')}</div>`:`<div class="empty">Your automatic ranking will appear here.</div>`}</section>
+ <section class="section"><div class="head"><h2>My Lists</h2></div>${lists.length?`<div class="rows">${lists.map(l=>`<div class="row" onclick="list('${l.id}')"><div class="rank">◇</div><div><div class="rowtitle">${esc(l.name)}</div><div class="rowmeta">${l.ids.length} works</div></div><div>→</div></div>`).join('')}`:`<div class="empty">Optional lists for genres, themes, favourites, or anything else.</div>`}</section>`;
+}
+function item(id){
+ let x=db.items.find(i=>i.id===id);if(!x)return;
+ document.getElementById('app').innerHTML=`<div class="top"><button class="btn" onclick="medium('${x.type}')">← ${tn(x.type)}</button><div><button class="btn" onclick="edit('${id}')">Edit</button> <button class="btn" onclick="removeItem('${id}')">Delete</button></div></div>
+ <div class="detail"><div class="detailcover">${cover(x)}</div><div><div class="eyebrow">${tn(x.type)}</div><h1 class="serif">${esc(x.title)}</h1><div class="creator">${esc(x.creator||'')}</div><div class="big">${x.rating==null?'Not rated':x.rating+'/10'}</div><div class="marginalia">${esc(x.review||'No Marginalia yet.')}</div>${x.tags?.length?`<div class="tags">${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="sub" style="margin-top:20px">${esc(x.date||'')}</div></div></div>`;
+}
+function page(){
+ let p=db.profile, top=p.top4.map(id=>db.items.find(x=>x.id===id)).filter(Boolean), recent=[...db.items].sort((a,b)=>(b.loggedAt||'').localeCompare(a.loggedAt||'')).slice(0,6), horizon=db.items.filter(x=>x.status==='tbc');
+ document.getElementById('app').innerHTML=`<div class="top"><div><div class="eyebrow">Page</div></div><button class="btn" onclick="editProfile()">Edit profile</button></div>
+ <div class="banner" style="${p.banner?`background-image:url('${esc(p.banner)}')`:''}"><div class="profile"><div class="avatar">${p.avatar?`<img src="${esc(p.avatar)}">`:esc((p.name||'Y')[0])}</div><div><h1 class="serif">${esc(p.name)}</h1><p>${esc(p.bio)}</p></div></div></div>
+ <section class="section"><div class="head"><h2>Top 4</h2></div>${top.length?`<div class="top4">${top.map(card).join('')}</div>`:`<div class="empty">Your four chosen works will appear here.</div>`}</section>
+ <section class="section"><div class="head"><h2>Recently Logged</h2></div>${recent.length?`<div class="rows">${recent.map(x=>row(x,'✦')).join('')}</div>`:`<div class="empty">Your recent logs will appear here.</div>`}</section>
+ <section class="section"><div class="head"><h2>On the Horizon</h2></div>${horizon.length?`<div class="covers">${horizon.map(card).join('')}</div>`:`<div class="empty">Nothing is waiting on the horizon.</div>`}</section>`;
+}
+function add(type=''){openEditor(null,type)}
+function edit(id){let x=db.items.find(i=>i.id===id);openEditor(x,x.type)}
+function openEditor(x,type){
+ document.getElementById('box').innerHTML=`<h2 class="serif">${x?'Edit':'Add'} to Medea</h2><div class="form">
+ <div class="field"><label>Search metadata</label><input id="search" placeholder="Search by title..." oninput="metaSearch(this.value)"><div class="results" id="results"></div></div>
+ <div class="two"><div class="field"><label>Title</label><input id="ft" value="${esc(x?.title||'')}"></div><div class="field"><label>Creator / Artist</label><input id="fc" value="${esc(x?.creator||'')}"></div></div>
+ <div class="two"><div class="field"><label>Medium</label><select id="fy">${TYPES.map(t=>`<option value="${t[0]}" ${t[0]===type?'selected':''}>${t[1]}</option>`).join('')}</select></div><div class="field"><label>Rating / 10</label><input id="fr" type="number" min="0" max="10" step=".5" value="${x?.rating??''}"></div></div>
+ <div class="field"><label>Cover image</label><input id="fi" value="${esc(x?.image||'')}" placeholder="Filled from metadata when available"></div>
+ <div class="field"><label>Your Marginalia</label><textarea id="fw">${esc(x?.review||'')}</textarea></div>
+ <div class="two"><div class="field"><label>Date logged</label><input id="fd" type="date" value="${x?.date||new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Tags</label><input id="fg" value="${esc((x?.tags||[]).join(', '))}"></div></div>
+ <div class="field"><label>Status</label><select id="fs"><option value="logged" ${x?.status!=='tbc'?'selected':''}>Logged</option><option value="tbc" ${x?.status==='tbc'?'selected':''}>On the Horizon</option></select></div>
+ <div class="modalactions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveItem('${x?.id||''}')">${x?'Save changes':'Add to Medea'}</button></div></div>`;
+ document.getElementById('modal').classList.add('open');
+}
+let timer;
+async function metaSearch(q){
+ clearTimeout(timer);if(q.trim().length<2){document.getElementById('results').innerHTML='';return}
+ timer=setTimeout(async()=>{
+  let type=document.getElementById('fy').value, results=[];
+  try{
+   if(['literature','light-novels','web-novels'].includes(type)){
+    let r=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=6'),j=await r.json();
+    results=(j.docs||[]).map(v=>({title:v.title,creator:(v.author_name||[]).join(', '),image:v.cover_i?`https://covers.openlibrary.org/b/id/${v.cover_i}-L.jpg`:'',source:'Open Library'}));
+   }else if(type==='albums'){
+    let r=await fetch('https://musicbrainz.org/ws/2/release-group/?query='+encodeURIComponent('release:'+q)+'&fmt=json&limit=6',{headers:{'User-Agent':'Medea/3.0 personal media journal'}}),j=await r.json();
+    results=(j['release-groups']||[]).map(v=>({title:v.title,creator:(v['artist-credit']||[]).map(a=>a.name||a.artist?.name).join(', '),image:'',source:'MusicBrainz'}));
+   }else{
+    results=[{title:q,creator:'',image:'',source:'No provider configured yet — manual entry available'}];
+   }
+  }catch(e){results=[{title:q,creator:'',image:'',source:'Search unavailable — manual entry available'}]}
+  document.getElementById('results').innerHTML=results.map(v=>`<div class="result" onclick='pick(${JSON.stringify(v).replace(/</g,"\\u003c")})'>${v.image?`<img src="${esc(v.image)}">`:`<div style="width:42px;height:58px;border-radius:5px;background:linear-gradient(135deg,var(--lav),var(--mint))"></div>`}<div><div>${esc(v.title)}</div><div class="resultmeta">${esc(v.creator||'')} · ${esc(v.source)}</div></div></div>`).join('');
+ },300);
+}
+function pick(v){ft.value=v.title||'';fc.value=v.creator||'';fi.value=v.image||'';results.innerHTML='<div class="sub">Metadata selected — now add your personal Marginalia.</div>'}
+function saveItem(id){
+ let x={id:id||crypto.randomUUID(),title:ft.value.trim(),creator:fc.value.trim(),type:fy.value,rating:fr.value===''?null:Number(fr.value),image:fi.value.trim(),review:fw.value,date:fd.value,tags:fg.value.split(',').map(s=>s.trim()).filter(Boolean),status:fs.value,loggedAt:new Date().toISOString(),popularity:0};
+ if(!x.title){alert('Please enter a title.');return}let i=db.items.findIndex(y=>y.id===x.id);if(i>=0)db.items[i]=x;else db.items.push(x);save();closeModal();item(x.id)
+}
+function removeItem(id){if(confirm('Remove this work from Medea?')){db.items=db.items.filter(x=>x.id!==id);db.lists.forEach(l=>l.ids=l.ids.filter(i=>i!==id));db.profile.top4=db.profile.top4.filter(i=>i!==id);save();home()}}
+function newList(type){document.getElementById('box').innerHTML=`<h2 class="serif">Create a list</h2><div class="form"><div class="field"><label>Name</label><input id="ln" placeholder="e.g. Romance, Metal, Favourite Games"></div><div class="field"><label>Description</label><textarea id="ld" style="min-height:80px"></textarea></div><div class="modalactions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveList('${type}')">Create</button></div></div>`;document.getElementById('modal').classList.add('open')}
+function saveList(type){let name=ln.value.trim();if(!name)return;db.lists.push({id:crypto.randomUUID(),name,description:ld.value,type,ids:[]});save();closeModal();medium(type)}
+function list(id){let l=db.lists.find(x=>x.id===id),items=l.ids.map(i=>db.items.find(x=>x.id===i)).filter(Boolean);document.getElementById('app').innerHTML=`<div class="top"><button class="btn" onclick="medium('${l.type}')">← ${tn(l.type)}</button></div><div class="eyebrow">${tn(l.type)}</div><h1 class="title serif">${esc(l.name)}</h1><div class="sub">${esc(l.description||'')}</div><div class="rows" style="margin-top:25px">${items.length?items.map((x,i)=>row(x,i+1)).join(''):'<div class="empty">This list is empty.</div>'}</div>`}
+function editProfile(){let p=db.profile;document.getElementById('box').innerHTML=`<h2 class="serif">Edit your Page</h2><div class="form"><div class="field"><label>Name</label><input id="pn" value="${esc(p.name)}"></div><div class="field"><label>Bio</label><textarea id="pb" style="min-height:90px">${esc(p.bio)}</textarea></div><div class="field"><label>Banner image URL</label><input id="pban" value="${esc(p.banner)}"></div><div class="field"><label>Profile picture URL</label><input id="pav" value="${esc(p.avatar)}"></div><div class="field"><label>Top 4 work IDs</label><input id="pt" value="${esc(p.top4.join(', '))}" placeholder="IDs from logged works"></div><div class="modalactions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveProfile()">Save</button></div></div>`;document.getElementById('modal').classList.add('open')}
+function saveProfile(){db.profile={name:pn.value.trim()||'Your Name',bio:pb.value,banner:pban.value.trim(),avatar:pav.value.trim(),top4:pt.value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4)};save();closeModal();updateMini();page()}
+function updateMini(){miniName.textContent=db.profile.name||'Your Page';miniAvatar.innerHTML=db.profile.avatar?`<img src="${esc(db.profile.avatar)}">`:esc((db.profile.name||'M')[0])}
+function closeModal(){modal.classList.remove('open')}modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+nav();updateMini();home();
+</script>
+</body>
+</html>
